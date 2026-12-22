@@ -79,9 +79,9 @@ RagGuard events can contain the component name, tenant, caller, chunk identifier
 
 ## Dependency injection assembly
 
-`AddRagGuard` is compiled into `DataFence.RagGuard.dll` while retaining the `DataFence.RagGuard.DependencyInjection` namespace. The assembly depends on the external `Microsoft.Extensions.DependencyInjection.Abstractions` package; Microsoft assemblies are not bundled. Direct-DLL users should add that package when their host does not already provide it, and add `Microsoft.Extensions.DependencyInjection` if they also need a container implementation.
+`AddRagGuard` is compiled into `DotNetFence.RagGuard.dll` while retaining the `DotNetFence.RagGuard.DependencyInjection` namespace. The assembly depends on the external `Microsoft.Extensions.DependencyInjection.Abstractions` package; Microsoft assemblies are not bundled. Direct-DLL users should add that package when their host does not already provide it, and add `Microsoft.Extensions.DependencyInjection` if they also need a container implementation.
 
-When upgrading, rebuild applications against this release and remove any manual reference to the former `DataFence.RagGuard.DependencyInjection.dll`.
+When upgrading, rebuild applications against this release and remove any manual reference to the former `DotNetFence.RagGuard.DependencyInjection.dll`.
 
 ## Extension points
 
@@ -93,4 +93,4 @@ When upgrading, rebuild applications against this release and remove any manual 
 
 Evaluation settings live in `RagGuardOptions`. Rule severities can be overridden and applicable rules disabled; severity only labels findings and does not change enforcement. The system-rule exceptions are described above. RGL001 also remains enforced when disabled and produces no finding whose severity can be changed.
 
-Copyright (c) 2026 DataFenceComponents. All rights reserved.
+Copyright (c) 2026 DotNetFenceComponents. All rights reserved.

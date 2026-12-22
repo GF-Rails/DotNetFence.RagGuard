@@ -1,6 +1,6 @@
-﻿// DataFenceComponents Copyright (c) 2026 All rights reserved.
+﻿// DotNetFenceComponents Copyright (c) 2026 All rights reserved.
 using System.Security.Claims;
-using DataFence.RagGuard;
+using DotNetFence.RagGuard;
 
 namespace Demo.Tests
 {
@@ -50,7 +50,7 @@ namespace Demo.Tests
             Console.WriteLine();
 
             Console.WriteLine("3. (approved) A user with no tenant, role or classification sees a plain chunk.");
-            // API: RagGuard, DocumentChunk, DataFenceUser, Evaluate, DataFenceUser.Create, RagEvaluationResult.ApprovedChunks, RagEvaluationResult.BlockedChunks, ApprovedChunk.ChunkId, ApprovedChunk.Content, ApprovedChunk.WasRedacted, BlockedChunk.ChunkId, BlockedChunk.Reason
+            // API: RagGuard, DocumentChunk, DotNetFenceUser, Evaluate, DotNetFenceUser.Create, RagEvaluationResult.ApprovedChunks, RagEvaluationResult.BlockedChunks, ApprovedChunk.ChunkId, ApprovedChunk.Content, ApprovedChunk.WasRedacted, BlockedChunk.ChunkId, BlockedChunk.Reason
             // Evaluates a plain chunk for a user who has no tenant, role or classification.
             // It is approved because the chunk has no tenant, no required role and is Public.
 
@@ -59,7 +59,7 @@ namespace Demo.Tests
             {
                 new DocumentChunk("c1", "handbook.pdf", "Holiday policy.")
             };
-            var user3 = DataFenceUser.Create("alice");
+            var user3 = DotNetFenceUser.Create("alice");
 
             var result3 = guard3.Evaluate(chunks3, user3);
             foreach (var approved in result3.ApprovedChunks)
@@ -69,7 +69,7 @@ namespace Demo.Tests
             Console.WriteLine();
 
             Console.WriteLine("4. (approved) A chunk with no tenant is shown to a user who has a tenant.");
-            // API: RagGuard, DocumentChunk, DataFenceUser, Evaluate, DocumentChunk.TenantId, DataFenceUser.Create, RagEvaluationResult.ApprovedChunks, RagEvaluationResult.BlockedChunks, ApprovedChunk.ChunkId, ApprovedChunk.Content, ApprovedChunk.WasRedacted, BlockedChunk.ChunkId, BlockedChunk.Reason
+            // API: RagGuard, DocumentChunk, DotNetFenceUser, Evaluate, DocumentChunk.TenantId, DotNetFenceUser.Create, RagEvaluationResult.ApprovedChunks, RagEvaluationResult.BlockedChunks, ApprovedChunk.ChunkId, ApprovedChunk.Content, ApprovedChunk.WasRedacted, BlockedChunk.ChunkId, BlockedChunk.Reason
             // Evaluates a chunk with no tenant for a user who belongs to tenant acme.
             // It is approved because only a chunk that has a tenant must match the user's tenant.
 
@@ -78,7 +78,7 @@ namespace Demo.Tests
             {
                 new DocumentChunk("c1", "company-news.pdf", "Company news.")
             };
-            var user4 = DataFenceUser.Create("alice", tenantId: "acme");
+            var user4 = DotNetFenceUser.Create("alice", tenantId: "acme");
 
             var result4 = guard4.Evaluate(chunks4, user4);
             foreach (var approved in result4.ApprovedChunks)
@@ -88,7 +88,7 @@ namespace Demo.Tests
             Console.WriteLine();
 
             Console.WriteLine("5. (approved) A Public chunk is shown to a user with no classification limit.");
-            // API: RagGuard, DocumentChunk, DataFenceUser, Evaluate, DocumentChunk.Classification, DataClassification.Public, DataFenceUser.Create, RagEvaluationResult.ApprovedChunks, RagEvaluationResult.BlockedChunks, ApprovedChunk.ChunkId, ApprovedChunk.Content, ApprovedChunk.WasRedacted, BlockedChunk.ChunkId, BlockedChunk.Reason
+            // API: RagGuard, DocumentChunk, DotNetFenceUser, Evaluate, DocumentChunk.Classification, DataClassification.Public, DotNetFenceUser.Create, RagEvaluationResult.ApprovedChunks, RagEvaluationResult.BlockedChunks, ApprovedChunk.ChunkId, ApprovedChunk.Content, ApprovedChunk.WasRedacted, BlockedChunk.ChunkId, BlockedChunk.Reason
             // Evaluates a Public chunk for a user who has no classification claim.
             // It is approved because the default limit for such a user is Public.
 
@@ -97,7 +97,7 @@ namespace Demo.Tests
             {
                 new DocumentChunk("c1", "opening-hours.pdf", "We open at 9.") { Classification = DataClassification.Public }
             };
-            var user5 = DataFenceUser.Create("alice");
+            var user5 = DotNetFenceUser.Create("alice");
 
             var result5 = guard5.Evaluate(chunks5, user5);
             foreach (var approved in result5.ApprovedChunks)
@@ -107,7 +107,7 @@ namespace Demo.Tests
             Console.WriteLine();
 
             Console.WriteLine("6. (approved) A Company A user sees both Company A chunks.");
-            // API: RagGuard, DocumentChunk, DataFenceUser, Evaluate, DocumentChunk.TenantId, DataFenceUser.Create, RagEvaluationResult.ApprovedChunks, RagEvaluationResult.BlockedChunks, ApprovedChunk.ChunkId, ApprovedChunk.Content, ApprovedChunk.WasRedacted, BlockedChunk.ChunkId, BlockedChunk.Reason
+            // API: RagGuard, DocumentChunk, DotNetFenceUser, Evaluate, DocumentChunk.TenantId, DotNetFenceUser.Create, RagEvaluationResult.ApprovedChunks, RagEvaluationResult.BlockedChunks, ApprovedChunk.ChunkId, ApprovedChunk.Content, ApprovedChunk.WasRedacted, BlockedChunk.ChunkId, BlockedChunk.Reason
             // Evaluates two chunks of tenant acme for a user who belongs to tenant acme.
             // Both are approved because the chunk tenant equals the user's tenant.
 
@@ -117,7 +117,7 @@ namespace Demo.Tests
                 new DocumentChunk("c1", "acme-handbook.pdf", "Acme holiday policy.") { TenantId = "acme" },
                 new DocumentChunk("c2", "acme-news.pdf", "Acme news.") { TenantId = "acme" }
             };
-            var user6 = DataFenceUser.Create("alice", tenantId: "acme");
+            var user6 = DotNetFenceUser.Create("alice", tenantId: "acme");
 
             var result6 = guard6.Evaluate(chunks6, user6);
             foreach (var approved in result6.ApprovedChunks)
@@ -199,7 +199,7 @@ namespace Demo.Tests
             Console.WriteLine();
 
             Console.WriteLine("10. (approved) A user with the required role sees the salary chunk.");
-            // API: RagGuard, DocumentChunk, DataFenceUser, Evaluate, DocumentChunk.RequiredRoles, DataFenceUser.Create, RagEvaluationResult.ApprovedChunks, RagEvaluationResult.BlockedChunks, ApprovedChunk.ChunkId, ApprovedChunk.Content, ApprovedChunk.WasRedacted, BlockedChunk.ChunkId, BlockedChunk.Reason
+            // API: RagGuard, DocumentChunk, DotNetFenceUser, Evaluate, DocumentChunk.RequiredRoles, DotNetFenceUser.Create, RagEvaluationResult.ApprovedChunks, RagEvaluationResult.BlockedChunks, ApprovedChunk.ChunkId, ApprovedChunk.Content, ApprovedChunk.WasRedacted, BlockedChunk.ChunkId, BlockedChunk.Reason
             // Evaluates a chunk that requires the payroll role for a user who holds that role.
             // It is approved because the user holds a role the chunk requires.
 
@@ -208,7 +208,7 @@ namespace Demo.Tests
             {
                 new DocumentChunk("c1", "salary-bands.pdf", "Salary bands.") { RequiredRoles = new List<string> { "payroll" } }
             };
-            var user10 = DataFenceUser.Create("carol", roles: new[] { "payroll" });
+            var user10 = DotNetFenceUser.Create("carol", roles: new[] { "payroll" });
 
             var result10 = guard10.Evaluate(chunks10, user10);
             foreach (var approved in result10.ApprovedChunks)
@@ -218,7 +218,7 @@ namespace Demo.Tests
             Console.WriteLine();
 
             Console.WriteLine("11. (approved) A chunk lists two roles, and a user with only one of them still sees it.");
-            // API: RagGuard, DocumentChunk, DataFenceUser, Evaluate, DocumentChunk.RequiredRoles, DataFenceUser.Create, RagEvaluationResult.ApprovedChunks, RagEvaluationResult.BlockedChunks, ApprovedChunk.ChunkId, ApprovedChunk.Content, ApprovedChunk.WasRedacted, BlockedChunk.ChunkId, BlockedChunk.Reason
+            // API: RagGuard, DocumentChunk, DotNetFenceUser, Evaluate, DocumentChunk.RequiredRoles, DotNetFenceUser.Create, RagEvaluationResult.ApprovedChunks, RagEvaluationResult.BlockedChunks, ApprovedChunk.ChunkId, ApprovedChunk.Content, ApprovedChunk.WasRedacted, BlockedChunk.ChunkId, BlockedChunk.Reason
             // Evaluates a chunk that lists the roles payroll and finance for a finance user.
             // It is approved because the user needs to hold only one of the listed roles.
 
@@ -227,7 +227,7 @@ namespace Demo.Tests
             {
                 new DocumentChunk("c1", "bonus-plan.pdf", "Bonus plan.") { RequiredRoles = new List<string> { "payroll", "finance" } }
             };
-            var user11 = DataFenceUser.Create("dave", roles: new[] { "finance" });
+            var user11 = DotNetFenceUser.Create("dave", roles: new[] { "finance" });
 
             var result11 = guard11.Evaluate(chunks11, user11);
             foreach (var approved in result11.ApprovedChunks)
@@ -237,7 +237,7 @@ namespace Demo.Tests
             Console.WriteLine();
 
             Console.WriteLine("12. (approved) Tenant and classification both match.");
-            // API: RagGuard, DocumentChunk, DataClassification, DataFenceClaims, RagGuardClaims, Evaluate, DocumentChunk.TenantId, DocumentChunk.Classification, DataFenceClaims.TenantId, DataClassification.Internal, RagGuardClaims.Classification, RagEvaluationResult.ApprovedChunks, RagEvaluationResult.BlockedChunks, ApprovedChunk.ChunkId, ApprovedChunk.Content, ApprovedChunk.WasRedacted, BlockedChunk.ChunkId, BlockedChunk.Reason
+            // API: RagGuard, DocumentChunk, DataClassification, DotNetFenceClaims, RagGuardClaims, Evaluate, DocumentChunk.TenantId, DocumentChunk.Classification, DotNetFenceClaims.TenantId, DataClassification.Internal, RagGuardClaims.Classification, RagEvaluationResult.ApprovedChunks, RagEvaluationResult.BlockedChunks, ApprovedChunk.ChunkId, ApprovedChunk.Content, ApprovedChunk.WasRedacted, BlockedChunk.ChunkId, BlockedChunk.Reason
             // Evaluates a chunk with a tenant and a classification for a user who matches both.
             // It is approved because the tenants match and the classification is within the limit.
 
@@ -250,7 +250,7 @@ namespace Demo.Tests
             {
                 new Claim(ClaimTypes.Name, "alice"),
                 new Claim(ClaimTypes.NameIdentifier, "alice"),
-                new Claim(DataFenceClaims.TenantId, "acme"),
+                new Claim(DotNetFenceClaims.TenantId, "acme"),
                 new Claim(RagGuardClaims.Classification, "Internal")
             }, "demo"));
 
@@ -281,7 +281,7 @@ namespace Demo.Tests
             Console.WriteLine();
 
             Console.WriteLine("14. (blocked) An Internal chunk is blocked for a user with no classification limit.");
-            // API: RagGuard, DocumentChunk, DataFenceUser, Evaluate, DocumentChunk.Classification, DataClassification.Internal, DataFenceUser.Create, RagEvaluationResult.ApprovedChunks, RagEvaluationResult.BlockedChunks, ApprovedChunk.ChunkId, ApprovedChunk.Content, ApprovedChunk.WasRedacted, BlockedChunk.ChunkId, BlockedChunk.Reason
+            // API: RagGuard, DocumentChunk, DotNetFenceUser, Evaluate, DocumentChunk.Classification, DataClassification.Internal, DotNetFenceUser.Create, RagEvaluationResult.ApprovedChunks, RagEvaluationResult.BlockedChunks, ApprovedChunk.ChunkId, ApprovedChunk.Content, ApprovedChunk.WasRedacted, BlockedChunk.ChunkId, BlockedChunk.Reason
             // Evaluates an Internal chunk for a user who has no classification claim.
             // It is blocked because the default limit is Public, which is below Internal.
 
@@ -290,7 +290,7 @@ namespace Demo.Tests
             {
                 new DocumentChunk("c1", "expenses-policy.pdf", "Expense rules.") { Classification = DataClassification.Internal }
             };
-            var user14 = DataFenceUser.Create("alice");
+            var user14 = DotNetFenceUser.Create("alice");
 
             var result14 = guard14.Evaluate(chunks14, user14);
             foreach (var approved in result14.ApprovedChunks)
@@ -300,7 +300,7 @@ namespace Demo.Tests
             Console.WriteLine();
 
             Console.WriteLine("15. (blocked) A Company B user is blocked from the Company A chunk but sees the Company B chunk.");
-            // API: RagGuard, DocumentChunk, DataFenceUser, Evaluate, DocumentChunk.TenantId, DataFenceUser.Create, RagEvaluationResult.ApprovedChunks, RagEvaluationResult.BlockedChunks, ApprovedChunk.ChunkId, ApprovedChunk.Content, ApprovedChunk.WasRedacted, BlockedChunk.ChunkId, BlockedChunk.Reason
+            // API: RagGuard, DocumentChunk, DotNetFenceUser, Evaluate, DocumentChunk.TenantId, DotNetFenceUser.Create, RagEvaluationResult.ApprovedChunks, RagEvaluationResult.BlockedChunks, ApprovedChunk.ChunkId, ApprovedChunk.Content, ApprovedChunk.WasRedacted, BlockedChunk.ChunkId, BlockedChunk.Reason
             // Evaluates a chunk of tenant acme and a chunk of tenant globex for a globex user.
             // The acme chunk is blocked because its tenant differs, and the globex chunk is
             // approved.
@@ -311,7 +311,7 @@ namespace Demo.Tests
                 new DocumentChunk("c1", "acme-handbook.pdf", "Acme holiday policy.") { TenantId = "acme" },
                 new DocumentChunk("c2", "globex-handbook.pdf", "Globex holiday policy.") { TenantId = "globex" }
             };
-            var user15 = DataFenceUser.Create("zoe", tenantId: "globex");
+            var user15 = DotNetFenceUser.Create("zoe", tenantId: "globex");
 
             var result15 = guard15.Evaluate(chunks15, user15);
             foreach (var approved in result15.ApprovedChunks)
@@ -321,7 +321,7 @@ namespace Demo.Tests
             Console.WriteLine();
 
             Console.WriteLine("16. (blocked) A user without the required role is blocked from the salary chunk.");
-            // API: RagGuard, DocumentChunk, DataFenceUser, Evaluate, DocumentChunk.RequiredRoles, DataFenceUser.Create, RagEvaluationResult.ApprovedChunks, RagEvaluationResult.BlockedChunks, ApprovedChunk.ChunkId, ApprovedChunk.Content, ApprovedChunk.WasRedacted, BlockedChunk.ChunkId, BlockedChunk.Reason
+            // API: RagGuard, DocumentChunk, DotNetFenceUser, Evaluate, DocumentChunk.RequiredRoles, DotNetFenceUser.Create, RagEvaluationResult.ApprovedChunks, RagEvaluationResult.BlockedChunks, ApprovedChunk.ChunkId, ApprovedChunk.Content, ApprovedChunk.WasRedacted, BlockedChunk.ChunkId, BlockedChunk.Reason
             // Evaluates a chunk that requires the payroll role for a user who has the sales role.
             // It is blocked because the user holds none of the roles the chunk requires.
 
@@ -330,7 +330,7 @@ namespace Demo.Tests
             {
                 new DocumentChunk("c1", "salary-bands.pdf", "Salary bands.") { RequiredRoles = new List<string> { "payroll" } }
             };
-            var user16 = DataFenceUser.Create("alice", roles: new[] { "sales" });
+            var user16 = DotNetFenceUser.Create("alice", roles: new[] { "sales" });
 
             var result16 = guard16.Evaluate(chunks16, user16);
             foreach (var approved in result16.ApprovedChunks)
@@ -340,7 +340,7 @@ namespace Demo.Tests
             Console.WriteLine();
 
             Console.WriteLine("17. (blocked) A chunk lists two roles, and the user has neither.");
-            // API: RagGuard, DocumentChunk, DataFenceUser, Evaluate, DocumentChunk.RequiredRoles, DataFenceUser.Create, RagEvaluationResult.ApprovedChunks, RagEvaluationResult.BlockedChunks, ApprovedChunk.ChunkId, ApprovedChunk.Content, ApprovedChunk.WasRedacted, BlockedChunk.ChunkId, BlockedChunk.Reason
+            // API: RagGuard, DocumentChunk, DotNetFenceUser, Evaluate, DocumentChunk.RequiredRoles, DotNetFenceUser.Create, RagEvaluationResult.ApprovedChunks, RagEvaluationResult.BlockedChunks, ApprovedChunk.ChunkId, ApprovedChunk.Content, ApprovedChunk.WasRedacted, BlockedChunk.ChunkId, BlockedChunk.Reason
             // Evaluates a chunk that lists payroll and finance for a user who has the sales role.
             // It is blocked because the user holds none of the roles the chunk requires.
 
@@ -349,7 +349,7 @@ namespace Demo.Tests
             {
                 new DocumentChunk("c1", "bonus-plan.pdf", "Bonus plan.") { RequiredRoles = new List<string> { "payroll", "finance" } }
             };
-            var user17 = DataFenceUser.Create("alice", roles: new[] { "sales" });
+            var user17 = DotNetFenceUser.Create("alice", roles: new[] { "sales" });
 
             var result17 = guard17.Evaluate(chunks17, user17);
             foreach (var approved in result17.ApprovedChunks)
@@ -359,7 +359,7 @@ namespace Demo.Tests
             Console.WriteLine();
 
             Console.WriteLine("18. (blocked) A user with no tenant is blocked from a Company A chunk.");
-            // API: RagGuard, DocumentChunk, DataFenceUser, Evaluate, DocumentChunk.TenantId, DataFenceUser.Create, RagEvaluationResult.ApprovedChunks, RagEvaluationResult.BlockedChunks, ApprovedChunk.ChunkId, ApprovedChunk.Content, ApprovedChunk.WasRedacted, BlockedChunk.ChunkId, BlockedChunk.Reason
+            // API: RagGuard, DocumentChunk, DotNetFenceUser, Evaluate, DocumentChunk.TenantId, DotNetFenceUser.Create, RagEvaluationResult.ApprovedChunks, RagEvaluationResult.BlockedChunks, ApprovedChunk.ChunkId, ApprovedChunk.Content, ApprovedChunk.WasRedacted, BlockedChunk.ChunkId, BlockedChunk.Reason
             // Evaluates a chunk of tenant acme for a user who has no tenant.
             // It is blocked because the user does not belong to tenant acme.
 
@@ -368,7 +368,7 @@ namespace Demo.Tests
             {
                 new DocumentChunk("c1", "acme-handbook.pdf", "Acme holiday policy.") { TenantId = "acme" }
             };
-            var user18 = DataFenceUser.Create("alice");
+            var user18 = DotNetFenceUser.Create("alice");
 
             var result18 = guard18.Evaluate(chunks18, user18);
             foreach (var approved in result18.ApprovedChunks)
@@ -402,7 +402,7 @@ namespace Demo.Tests
             Console.WriteLine();
 
             Console.WriteLine("20. (blocked) The role matches but the tenant is wrong.");
-            // API: RagGuard, DocumentChunk, DataFenceUser, Evaluate, DocumentChunk.TenantId, DocumentChunk.RequiredRoles, DataFenceUser.Create, RagEvaluationResult.ApprovedChunks, RagEvaluationResult.BlockedChunks, ApprovedChunk.ChunkId, ApprovedChunk.Content, ApprovedChunk.WasRedacted, BlockedChunk.ChunkId, BlockedChunk.Reason
+            // API: RagGuard, DocumentChunk, DotNetFenceUser, Evaluate, DocumentChunk.TenantId, DocumentChunk.RequiredRoles, DotNetFenceUser.Create, RagEvaluationResult.ApprovedChunks, RagEvaluationResult.BlockedChunks, ApprovedChunk.ChunkId, ApprovedChunk.Content, ApprovedChunk.WasRedacted, BlockedChunk.ChunkId, BlockedChunk.Reason
             // Evaluates an acme chunk that requires payroll for a payroll user of tenant globex.
             // It is blocked because the tenant differs, even though the user holds the role.
 
@@ -411,7 +411,7 @@ namespace Demo.Tests
             {
                 new DocumentChunk("c1", "acme-salary-bands.pdf", "Acme salary bands.") { TenantId = "acme", RequiredRoles = new List<string> { "payroll" } }
             };
-            var user20 = DataFenceUser.Create("zoe", tenantId: "globex", roles: new[] { "payroll" });
+            var user20 = DotNetFenceUser.Create("zoe", tenantId: "globex", roles: new[] { "payroll" });
 
             var result20 = guard20.Evaluate(chunks20, user20);
             foreach (var approved in result20.ApprovedChunks)
@@ -421,7 +421,7 @@ namespace Demo.Tests
             Console.WriteLine();
 
             Console.WriteLine("21. (blocked) The tenant matches but the role is missing.");
-            // API: RagGuard, DocumentChunk, DataFenceUser, Evaluate, DocumentChunk.TenantId, DocumentChunk.RequiredRoles, DataFenceUser.Create, RagEvaluationResult.ApprovedChunks, RagEvaluationResult.BlockedChunks, ApprovedChunk.ChunkId, ApprovedChunk.Content, ApprovedChunk.WasRedacted, BlockedChunk.ChunkId, BlockedChunk.Reason
+            // API: RagGuard, DocumentChunk, DotNetFenceUser, Evaluate, DocumentChunk.TenantId, DocumentChunk.RequiredRoles, DotNetFenceUser.Create, RagEvaluationResult.ApprovedChunks, RagEvaluationResult.BlockedChunks, ApprovedChunk.ChunkId, ApprovedChunk.Content, ApprovedChunk.WasRedacted, BlockedChunk.ChunkId, BlockedChunk.Reason
             // Evaluates an acme chunk that requires payroll for an acme user with the sales role.
             // It is blocked because the role is missing, even though the tenant matches.
 
@@ -430,7 +430,7 @@ namespace Demo.Tests
             {
                 new DocumentChunk("c1", "acme-salary-bands.pdf", "Acme salary bands.") { TenantId = "acme", RequiredRoles = new List<string> { "payroll" } }
             };
-            var user21 = DataFenceUser.Create("alice", tenantId: "acme", roles: new[] { "sales" });
+            var user21 = DotNetFenceUser.Create("alice", tenantId: "acme", roles: new[] { "sales" });
 
             var result21 = guard21.Evaluate(chunks21, user21);
             foreach (var approved in result21.ApprovedChunks)
@@ -465,7 +465,7 @@ namespace Demo.Tests
             Console.WriteLine();
 
             Console.WriteLine("23. (blocked) BlockChunksWithoutTenant is on, so a chunk with no tenant is blocked for a user too.");
-            // API: RagGuard, RagGuardOptions, DocumentChunk, DataFenceUser, Evaluate, RagGuardOptions.BlockChunksWithoutTenant, DataFenceUser.Create, RagEvaluationResult.ApprovedChunks, RagEvaluationResult.BlockedChunks, ApprovedChunk.ChunkId, ApprovedChunk.Content, ApprovedChunk.WasRedacted, BlockedChunk.ChunkId, BlockedChunk.Reason
+            // API: RagGuard, RagGuardOptions, DocumentChunk, DotNetFenceUser, Evaluate, RagGuardOptions.BlockChunksWithoutTenant, DotNetFenceUser.Create, RagEvaluationResult.ApprovedChunks, RagEvaluationResult.BlockedChunks, ApprovedChunk.ChunkId, ApprovedChunk.Content, ApprovedChunk.WasRedacted, BlockedChunk.ChunkId, BlockedChunk.Reason
             // Evaluates a chunk with no tenant for an acme user with BlockChunksWithoutTenant on.
             // It is blocked because a chunk with no tenant is blocked when that option is on.
 
@@ -474,7 +474,7 @@ namespace Demo.Tests
             {
                 new DocumentChunk("c1", "company-news.pdf", "Company news.")
             };
-            var user23 = DataFenceUser.Create("alice", tenantId: "acme");
+            var user23 = DotNetFenceUser.Create("alice", tenantId: "acme");
 
             var result23 = tenantGuard23.Evaluate(chunks23, user23);
             foreach (var approved in result23.ApprovedChunks)

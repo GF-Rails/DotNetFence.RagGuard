@@ -1,5 +1,5 @@
-// DataFenceComponents Copyright (c) 2026 All rights reserved.
-using DataFence.RagGuard;
+// DotNetFenceComponents Copyright (c) 2026 All rights reserved.
+using DotNetFence.RagGuard;
 using Demo.Tests;
 
 namespace Demo
@@ -13,9 +13,9 @@ namespace Demo
             while (true)
             {
                 Console.WriteLine("=========================================================");
-                Console.WriteLine("=========== DataFenceComponents.com Demo ================");
-                Console.WriteLine("[Licensing Status] " + DataFenceLicense.Status);
-                Console.WriteLine("[Version] " + DataFenceInfo.Description);
+                Console.WriteLine("=========== DotNetFenceComponents.com Demo ================");
+                Console.WriteLine("[Licensing Status] " + DotNetFenceLicense.Status);
+                Console.WriteLine("[Version] " + DotNetFenceInfo.Description);
                 Console.WriteLine("=========================================================");
                 Console.WriteLine("1. Quick Start (check retrieved chunks before they go into the prompt)");
                 Console.WriteLine("2. Prompt injection (known patterns and what to do about them)");
@@ -65,7 +65,7 @@ namespace Demo
             while (true)
             {
                 Console.WriteLine("=============== Manage License ===============");
-                Console.WriteLine(DataFenceLicense.LicenseSummary ?? "Not activated.");
+                Console.WriteLine(DotNetFenceLicense.LicenseSummary ?? "Not activated.");
                 Console.WriteLine("1. Activate your License");
                 Console.WriteLine("2. Deactivate your License");
                 Console.WriteLine("3. About License (version and support report)");
@@ -77,15 +77,15 @@ namespace Demo
                 {
                     case "1":
                         Console.Write("Enter your license key: ");
-                        DataFenceLicense.TryActivate(Console.ReadLine()?.Trim() ?? string.Empty, out string activateMessage);
+                        DotNetFenceLicense.TryActivate(Console.ReadLine()?.Trim() ?? string.Empty, out string activateMessage);
                         Console.WriteLine(activateMessage + "\n");
                         break;
                     case "2":
-                        DataFenceLicense.TryDeactivate(out string deactivateMessage);
+                        DotNetFenceLicense.TryDeactivate(out string deactivateMessage);
                         Console.WriteLine(deactivateMessage + "\n");
                         break;
                     case "3":
-                        Console.WriteLine(DataFenceInfo.Report());
+                        Console.WriteLine(DotNetFenceInfo.Report());
                         break;
                     case "4":
                         return;

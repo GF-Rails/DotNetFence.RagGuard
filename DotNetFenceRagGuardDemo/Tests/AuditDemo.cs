@@ -1,5 +1,5 @@
-// DataFenceComponents Copyright (c) 2026 All rights reserved.
-using DataFence.RagGuard;
+// DotNetFenceComponents Copyright (c) 2026 All rights reserved.
+using DotNetFence.RagGuard;
 
 namespace Demo.Tests
 {
@@ -25,14 +25,14 @@ namespace Demo.Tests
             Console.WriteLine();
 
             Console.WriteLine("2. (approved) The log records which user made the request.");
-            // API: RagGuard, RagGuardOptions, AuditLog, DocumentChunk, DataFenceUser, Evaluate, DataFenceUser.Create, AuditLogMode.Create, RagGuardOptions.AuditCallerIdMode, AuditCallerIdMode.Raw, AuditLog.Read, AuditEntry.Number, AuditEntry.Type, AuditEntry.CallerId
+            // API: RagGuard, RagGuardOptions, AuditLog, DocumentChunk, DotNetFenceUser, Evaluate, DotNetFenceUser.Create, AuditLogMode.Create, RagGuardOptions.AuditCallerIdMode, AuditCallerIdMode.Raw, AuditLog.Read, AuditEntry.Number, AuditEntry.Type, AuditEntry.CallerId
             // Evaluates a clean chunk for alice with the caller written as it is, then reads it.
             // It is approved, and every entry names alice as the caller.
 
             var log2 = new AuditLog("ragguard-audit-demo.log", AuditLogMode.Create);
             var guard2 = new RagGuard(new RagGuardOptions { AuditCallerIdMode = AuditCallerIdMode.Raw }, log2);
             var chunks2 = new[] { new DocumentChunk("c1", "handbook.pdf", "Holiday policy.") };
-            var user2 = DataFenceUser.Create("alice");
+            var user2 = DotNetFenceUser.Create("alice");
 
             guard2.Evaluate(chunks2, user2);
             foreach (var entry in log2.Read())
@@ -175,7 +175,7 @@ namespace Demo.Tests
             Console.WriteLine();
 
             Console.WriteLine("12. (blocked) A user without the role is blocked and logged.");
-            // API: RagGuard, RagGuardOptions, AuditLog, DocumentChunk, DataFenceUser, Evaluate, DataFenceUser.Create, DocumentChunk.RequiredRoles, AuditLogMode.Create, AuditLog.Read, AuditEventType.ChunkBlocked, AuditEntry.Number, AuditEntry.Type, AuditEntry.Details, AuditEntry.RuleIds
+            // API: RagGuard, RagGuardOptions, AuditLog, DocumentChunk, DotNetFenceUser, Evaluate, DotNetFenceUser.Create, DocumentChunk.RequiredRoles, AuditLogMode.Create, AuditLog.Read, AuditEventType.ChunkBlocked, AuditEntry.Number, AuditEntry.Type, AuditEntry.Details, AuditEntry.RuleIds
             // Evaluates a chunk that requires the payroll role for a user without that role.
             // It is blocked because the user lacks the required role, and the entry lists the rule.
 
@@ -185,7 +185,7 @@ namespace Demo.Tests
             {
                 new DocumentChunk("c1", "salary-bands.pdf", "Salary bands.") { RequiredRoles = new List<string> { "payroll" } }
             };
-            var user12 = DataFenceUser.Create("alice");
+            var user12 = DotNetFenceUser.Create("alice");
 
             guard12.Evaluate(chunks12, user12);
             foreach (var entry in log12.Read(AuditEventType.ChunkBlocked))

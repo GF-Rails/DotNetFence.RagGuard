@@ -1,5 +1,5 @@
-﻿// DataFenceComponents Copyright (c) 2026 All rights reserved.
-using DataFence.RagGuard;
+﻿// DotNetFenceComponents Copyright (c) 2026 All rights reserved.
+using DotNetFence.RagGuard;
 
 namespace Demo.Tests
 {

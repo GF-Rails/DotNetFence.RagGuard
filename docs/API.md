@@ -1,6 +1,6 @@
 # RagGuard API reference
 
-Namespace `DataFence.RagGuard`. Dependency injection helpers are included in `DataFence.RagGuard.dll` and remain in the `DataFence.RagGuard.DependencyInjection` namespace. Their `IServiceCollection` types come from the external `Microsoft.Extensions.DependencyInjection.Abstractions` package; Microsoft assemblies are not bundled into RagGuard.
+Namespace `DotNetFence.RagGuard`. Dependency injection helpers are included in `DotNetFence.RagGuard.dll` and remain in the `DotNetFence.RagGuard.DependencyInjection` namespace. Their `IServiceCollection` types come from the external `Microsoft.Extensions.DependencyInjection.Abstractions` package; Microsoft assemblies are not bundled into RagGuard.
 
 ## Options are fixed at construction
 
@@ -212,7 +212,7 @@ An `IAuditLog` that forwards events to delegates.
 
 | Property | Type | Default | Description |
 |---|---|---|---|
-| `Component` | `string` | empty | The DataFence component that wrote the event, for example `RagGuard`. |
+| `Component` | `string` | empty | The DotNetFence component that wrote the event, for example `RagGuard`. |
 | `Type` | `AuditEventType` | `Unknown` | The kind of event. |
 | `TenantId` | `string` | empty | The caller's tenant, or empty. |
 | `CallerId` | `string` | empty | RagGuard formats the caller name or name identifier; when neither exists it formats `anonymous`. Hashed mode is the default, and Raw mode writes the value unchanged. |
@@ -220,24 +220,24 @@ An `IAuditLog` that forwards events to delegates.
 | `Source` | `string?` | `null` | The chunk source. |
 | `Outcome` | `ChunkOutcome?` | `null` | The outcome for the chunk. |
 | `Findings` | `IReadOnlyList<RagFinding>` | empty | The rule matches. Never text or matched values. |
-| `RuleIds` | `IReadOnlyList<string>` | empty | The rule codes behind the event, shared by every DataFence component. |
+| `RuleIds` | `IReadOnlyList<string>` | empty | The rule codes behind the event, shared by every DotNetFence component. |
 | `Details` | `IReadOnlyDictionary<string, string>` | empty | Extra named values that only one component has. `RagGuard` puts `ChunkId` and `Source` here. |
 | `CorrelationId` | `string` | empty | The same value for all events of one evaluation. |
 | `TimestampUtc` | `DateTimeOffset` | `default` | When the event was created. |
 | `Duration` | `TimeSpan` | zero | Time since the evaluation started. |
 | `Message` | `string?` | `null` | A short note. |
 
-## DataFenceUser and DataFenceClaims
+## DotNetFenceUser and DotNetFenceClaims
 
 The shared user helper. It builds a `ClaimsPrincipal` for applications that do not have one yet. It does not store or register users. When your application already has a signed-in user, pass `HttpContext.User` directly.
 
 | Method | Parameters | Return Type | Throws | Description |
 |---|---|---|---|---|
-| `DataFenceUser.Create` | `string? userId = null`, `string? tenantId = null`, `IEnumerable<string>? roles = null` | `ClaimsPrincipal` | `ArgumentNullException` if a role is null for a nonblank user id; exceptions from enumerating `roles` | Returns an anonymous principal when `userId` is null or blank, without enumerating roles. Otherwise returns an authenticated principal with the name, the name identifier, the optional `TenantId` claim and one role claim per role. |
+| `DotNetFenceUser.Create` | `string? userId = null`, `string? tenantId = null`, `IEnumerable<string>? roles = null` | `ClaimsPrincipal` | `ArgumentNullException` if a role is null for a nonblank user id; exceptions from enumerating `roles` | Returns an anonymous principal when `userId` is null or blank, without enumerating roles. Otherwise returns an authenticated principal with the name, the name identifier, the optional `TenantId` claim and one role claim per role. |
 
 | Constant | Value | Description |
 |---|---|---|
-| `DataFenceClaims.TenantId` | `TenantId` | The claim type that holds the tenant. |
+| `DotNetFenceClaims.TenantId` | `TenantId` | The claim type that holds the tenant. |
 
 ## AuditCallerId and AuditCallerIdMode
 
@@ -279,7 +279,7 @@ The read and query methods return empty results when the file does not exist. Th
 |---|---|---|---|
 | `Number` | `long` | none | The sequence number of the entry, starting at 1. |
 | `TimeUtc` | `DateTimeOffset` | none | When the event happened. |
-| `Component` | `string` | none | The DataFence component that wrote the event. |
+| `Component` | `string` | none | The DotNetFence component that wrote the event. |
 | `Type` | `string` | none | What happened. |
 | `CallerId` | `string` | none | The caller identifier as written to the log. An anonymous caller is hashed in hashed mode or written as `anonymous` in raw mode. |
 | `CorrelationId` | `string` | none | The same value for every event from one call. |
@@ -322,7 +322,7 @@ A rule's code, stage, description and default severity.
 | `Description` | `string` | required | A description of the rule. |
 | `DefaultSeverity` | `RuleSeverity` | required | The default severity label. |
 
-## DataFenceInfo
+## DotNetFenceInfo
 
 Information about the running RagGuard build is available through these static members.
 
@@ -368,10 +368,10 @@ Information about the running RagGuard build is available through these static m
 
 Registered `IAuditLog`, `IChunkInspector` and `IChunkPolicy` services are passed to the guard. The registration also provides `IRagGuardEvaluator` as the same singleton `RagGuard`, unless an evaluator is already registered.
 
-NuGet includes `Microsoft.Extensions.DependencyInjection.Abstractions` 8.0.2 as an external package dependency. When referencing the RagGuard DLL directly, add that package for the target framework if the host does not already provide it. If the host has no dependency-injection container, add `Microsoft.Extensions.DependencyInjection` 8.0.1 to provide one. Neither Microsoft assembly is included in `DataFence.RagGuard.dll`.
+NuGet includes `Microsoft.Extensions.DependencyInjection.Abstractions` 8.0.2 as an external package dependency. When referencing the RagGuard DLL directly, add that package for the target framework if the host does not already provide it. If the host has no dependency-injection container, add `Microsoft.Extensions.DependencyInjection` 8.0.1 to provide one. Neither Microsoft assembly is included in `DotNetFence.RagGuard.dll`.
 
 ### Upgrade note
 
-Rebuild applications against this release and remove any manual reference to `DataFence.RagGuard.DependencyInjection.dll`. The `DataFence.RagGuard.DependencyInjection` namespace and `AddRagGuard` methods remain unchanged.
+Rebuild applications against this release and remove any manual reference to `DotNetFence.RagGuard.DependencyInjection.dll`. The `DotNetFence.RagGuard.DependencyInjection` namespace and `AddRagGuard` methods remain unchanged.
 
-Copyright (c) 2026 DataFenceComponents. All rights reserved.
+Copyright (c) 2026 DotNetFenceComponents. All rights reserved.

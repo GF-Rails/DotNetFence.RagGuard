@@ -1,6 +1,6 @@
-// DataFenceComponents Copyright (c) 2026 All rights reserved.
-using DataFence.RagGuard;
-using DataFence.RagGuard.DependencyInjection;
+// DotNetFenceComponents Copyright (c) 2026 All rights reserved.
+using DotNetFence.RagGuard;
+using DotNetFence.RagGuard.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace Demo.Tests

@@ -1,11 +1,11 @@
-# DataFence RagGuard
+# DotNetFence RagGuard
 
 RagGuard inspects, authorizes and sanitizes the document chunks your retriever returns, after retrieval and before the prompt is built (RAG). It decides which chunks the calling user may see, detects known injection patterns, redacts PII and secrets, and sends audit events when a log is configured.
 
 - The built-in checks are rule-based. Core evaluation uses no language model, machine learning, database or network calls; customer-provided hooks can perform their own work.
 - In-process and stateless. One instance can serve the whole application when customer-provided hooks are safe for concurrent use.
 - Targets .NET 8 and .NET 10.
-- Independent of other DataFence products.
+- Independent of other DotNetFence products.
 
 RagGuard detects known injection patterns and obfuscation techniques and reduces risk. It does not guarantee that every attack is found.
 
@@ -14,7 +14,7 @@ RagGuard detects known injection patterns and obfuscation techniques and reduces
 ```csharp
 using System.Collections.Generic;
 using System.Security.Claims;
-using DataFence.RagGuard;
+using DotNetFence.RagGuard;
 
 var guard = new RagGuard();
 
@@ -30,7 +30,7 @@ var chunks = new List<DocumentChunk>();
 chunks.Add(chunk1);
 chunks.Add(chunk2);
 
-ClaimsPrincipal user = DataFenceUser.Create("ann", tenantId: "acme");
+ClaimsPrincipal user = DotNetFenceUser.Create("ann", tenantId: "acme");
 RagEvaluationResult result = guard.Evaluate(chunks, user);
 
 foreach (ApprovedChunk approved in result.ApprovedChunks)
@@ -111,11 +111,11 @@ The tenant is the owner of the data, such as one customer company. The value is 
 
 ## Dependency injection
 
-The registration helpers are included in `DataFence.RagGuard.dll`; their namespace remains `DataFence.RagGuard.DependencyInjection`.
+The registration helpers are included in `DotNetFence.RagGuard.dll`; their namespace remains `DotNetFence.RagGuard.DependencyInjection`.
 
 ```csharp
-using DataFence.RagGuard;
-using DataFence.RagGuard.DependencyInjection;
+using DotNetFence.RagGuard;
+using DotNetFence.RagGuard.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection;
 
 var services = new ServiceCollection();
@@ -128,19 +128,19 @@ NuGet installs the required Microsoft dependency as a normal package dependency.
 
 ### Upgrade note
 
-The dependency-injection helpers are now part of `DataFence.RagGuard.dll`. Rebuild your application against this release and remove any manual reference to the old `DataFence.RagGuard.DependencyInjection.dll`. Existing `using DataFence.RagGuard.DependencyInjection;` statements remain unchanged.
+The dependency-injection helpers are now part of `DotNetFence.RagGuard.dll`. Rebuild your application against this release and remove any manual reference to the old `DotNetFence.RagGuard.DependencyInjection.dll`. Existing `using DotNetFence.RagGuard.DependencyInjection;` statements remain unchanged.
 
 ## Users and audit
 
 The signed-in user is a standard `ClaimsPrincipal`. In a web application pass `HttpContext.User` directly. When your application has no `ClaimsPrincipal` yet, create one:
 
 ```csharp
-var user = DataFenceUser.Create("ann", tenantId: "acme", roles: new[] { "Support" });
+var user = DotNetFenceUser.Create("ann", tenantId: "acme", roles: new[] { "Support" });
 ```
 
-`DataFenceUser.Create` returns an anonymous principal when the user id is blank. It does not store or register users.
+`DotNetFenceUser.Create` returns an anonymous principal when the user id is blank. It does not store or register users.
 
-Audit events carry the component name, a correlation id shared by one evaluation, and the caller id. The caller id is hashed by default; `AuditCallerIdMode.Raw` writes it without hashing. `AuditCallerId.Format` uses the same formatting across DataFence components. You can supply a correlation id with the user-taking evaluation overloads.
+Audit events carry the component name, a correlation id shared by one evaluation, and the caller id. The caller id is hashed by default; `AuditCallerIdMode.Raw` writes it without hashing. `AuditCallerId.Format` uses the same formatting across DotNetFence components. You can supply a correlation id with the user-taking evaluation overloads.
 
 The provided `AuditLog` writes a plain log by default. Set `tamperEvident: true` to enable an unkeyed hash chain. It is not immutable or tamper-proof: someone able to read and rewrite entries can recompute the chain, and removal of the end or replacement of the whole file cannot necessarily be detected. An optional key encrypts the entries; rewriting encrypted entries requires the key. Do not put sensitive text in user-supplied audit messages or identifiers.
 
@@ -215,6 +215,6 @@ Released codes are never reused or renumbered. Severity only labels a finding. `
 - [API reference](docs/API.md)
 - [Architecture](docs/ARCHITECTURE.md)
 
-Copyright (c) 2026 DataFenceComponents. All rights reserved.
+Copyright (c) 2026 DotNetFenceComponents. All rights reserved.
 
-Release version: 1.1.8
+Release version: 1.2.0
