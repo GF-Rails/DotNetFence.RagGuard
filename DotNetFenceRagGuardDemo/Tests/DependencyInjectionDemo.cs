@@ -1,4 +1,4 @@
-// DotNetFenceComponents Copyright (c) 2026 All rights reserved.
+// DotNetFence Components Copyright (c) 2026 All rights reserved.
 using DotNetFence.RagGuard;
 using DotNetFence.RagGuard.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection;

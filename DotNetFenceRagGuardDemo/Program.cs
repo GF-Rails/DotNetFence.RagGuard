@@ -1,4 +1,4 @@
-// DotNetFenceComponents Copyright (c) 2026 All rights reserved.
+// DotNetFence Components Copyright (c) 2026 All rights reserved.
 using DotNetFence.RagGuard;
 using Demo.Tests;
 
@@ -13,7 +13,7 @@ namespace Demo
             while (true)
             {
                 Console.WriteLine("=========================================================");
-                Console.WriteLine("=========== DotNetFenceComponents.com Demo ================");
+                Console.WriteLine("=========== DotNetFence.com Demo ================");
                 Console.WriteLine("[Licensing Status] " + DotNetFenceLicense.Status);
                 Console.WriteLine("[Version] " + DotNetFenceInfo.Description);
                 Console.WriteLine("=========================================================");
